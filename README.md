@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Meeting Summarizer
 
-## Getting Started
+A web app to generate AI-powered meeting summaries from transcripts, with the ability to edit, preview, and share summaries via email.
 
-First, run the development server:
+---
 
+## 📸 Screenshots
+
+![Screenshot 1](public/screenshots/screenshot1.png)  
+![Screenshot 2](public/screenshots/screenshot2.png)  
+
+---
+
+## 🚀 Features
+
+- Upload or paste meeting transcripts (PDF or text).  
+- Generate AI-based summaries using custom prompts.  
+- Real-time editing and Markdown preview in a dialog, similar to GitHub README editor.  
+- Send the summary via email using Nodemailer.  
+- Dark mode supported.  
+- Clean and modern UI using ShadCN/UI and TailwindCSS.
+
+---
+
+## 🛠 Tech Stack
+
+- **Frontend:** React, Next.js 15, TailwindCSS, ShadCN/UI  
+- **Backend:** Next.js API routes, Nodemailer  
+- **AI Integration:** GEMINI API (for summarization)  
+- **File Handling:** PDF and text uploads  
+- **Pdf Parsing:** pdf2json  
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js** 18+ 
+- **npm/pnpm** package manager
+- **Git** version control
+
+### Installation
+
+1. **Clone the repository**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/yourusername/smartscribe.git
+cd smartscribe
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Install dependencies**
+```bash
+pnpm install
+# or
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Environment Setup**
+```bash
+cp .env.example 
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. **Configure environment variables** (see Environment Variables section)
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+5. **Run development server**
+```bash
+pnpm dev
+# or
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+7. **Open your browser**
+```
+http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔧 Environment Variables
 
-## Deploy on Vercel
+Create a `.env` file in your project root:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```env
+# Gemini
+GEMINI_API_KEY="your-api-key"
+# Nodemailer
+MAIL_USER="your-mail-user"
+MAIL_PASS="your-mail-pass"
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
